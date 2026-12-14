@@ -1,0 +1,33 @@
+
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowReadProductImages",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject"
+      ],
+      "Resource": "arn:aws:s3:::training-ec-site-images/*"
+    },
+    {
+      "Sid": "AllowReadApplicationSecrets",
+      "Effect": "Allow",
+      "Action": [
+        "secretsmanager:GetSecretValue"
+      ],
+      "Resource": [
+        "arn:aws:secretsmanager:ap-northeast-1:123456789012:secret:training/ec-site/db-credentials-*",
+        "arn:aws:secretsmanager:ap-northeast-1:123456789012:secret:training/ec-site/payment-api-key-*"
+      ]
+    },
+    {
+      "Sid": "AllowPublishOrderNotifications",
+      "Effect": "Allow",
+      "Action": [
+        "sns:Publish"
+      ],
+      "Resource": "arn:aws:sns:ap-northeast-1:123456789012:ec-site-order-notifications"
+    }
+  ]
+}
