@@ -23,19 +23,20 @@ provider "aws" {
 module "network" {
   source = "../../modules/network"
 
-  project      = var.project
-  environment  = var.environment
-  vpc_cidr     = var.vpc_cidr
-  subnets      = var.subnets
-  nat_enabled  = var.nat_enabled
+  project     = var.project
+  environment = var.environment
+  aws_region  = var.aws_region
+  vpc_cidr    = var.vpc_cidr
+  subnets     = var.subnets
+  nat_enabled = var.nat_enabled
 }
 
 module "security" {
   source = "../../modules/security"
 
-  project             = var.project
-  environment         = var.environment
-  vpc_id              = module.network.vpc_id
-  vpc_cidr            = var.vpc_cidr
+  project                = var.project
+  environment            = var.environment
+  vpc_id                 = module.network.vpc_id
+  vpc_cidr               = var.vpc_cidr
   payment_provider_cidrs = var.payment_provider_cidrs
 }
