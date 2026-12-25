@@ -153,9 +153,7 @@ resource "aws_vpc_endpoint" "s3" {
   service_name      = "com.amazonaws.${var.aws_region}.s3"
   vpc_endpoint_type = "Gateway"
   route_table_ids = concat(
-    [aws_route_table.public.id],
-    local.app_route_table_ids,
-    local.db_route_table_ids
+    local.app_route_table_ids
   )
 
   tags = {
